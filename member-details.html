@@ -5,96 +5,317 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Member Profile | O&T</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #0a0a0a;
-            color: white;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .profile-container {
-            background-color: #111;
-            border: 1px solid #222;
-            border-top: 5px solid #00d2ff;
-            padding: 40px;
-            border-radius: 12px;
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
-        }
-        .profile-container img {
-            width: 140px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 2px solid #00d2ff;
-            margin-bottom: 20px;
-        }
-        .profile-container h1 {
-            font-size: 28px;
-            margin: 10px 0 5px 0;
-        }
-        .profile-container .position {
-            color: #00d2ff;
-            font-size: 18px;
-            font-weight: 500;
-            margin-bottom: 25px;
-        }
-        .roles-box {
-            text-align: left;
-            background: #161616;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 3px solid #00d2ff;
-            margin-bottom: 30px;
-        }
-        .roles-box h3 {
-            margin-top: 0;
-            color: #fff;
-            font-size: 16px;
-        }
-        .roles-box ul {
-            padding-left: 20px;
-            margin: 0;
-            color: #aaa;
-            line-height: 1.6;
-        }
-        .back-btn {
-            display: inline-block;
-            text-decoration: none;
-            color: #111;
-            background-color: #00d2ff;
-            padding: 10px 25px;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-        .back-btn:hover {
-            background-color: #00b4db;
-            transform: scale(1.05);
-        }
+      * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #f3f4f6;
+  background: radial-gradient(circle at top right, #2c2d31 0%, #16171a 45%, #0c0d0f 100%) fixed;
+}
+
+.profile-container {
+  max-width: 480px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #2a2b30 0%, #17181b 55%, #24252a 100%);
+  border: 1px solid rgba(220, 224, 232, 0.32);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: max-width 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.profile-container.skills-open {
+  max-width: 920px;
+}
+
+.profile-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  transition: gap 0.5s ease;
+}
+
+.profile-container.skills-open .profile-content {
+  gap: 28px;
+}
+
+.member-main-info {
+  flex: 1;
+  text-align: center;
+  min-width: 260px;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.member-main-info img {
+  width: 140px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #00d2ff;
+  margin-bottom: 16px;
+  transition: transform 0.4s ease;
+}
+
+.profile-container.skills-open .member-main-info img {
+  transform: scale(0.96);
+}
+
+.member-main-info h1 {
+  font-size: 26px;
+  margin: 8px 0 5px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 55%, #9ca3af 100%);
+-webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.member-main-info .position {
+  color: #00d2ff;
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0 0 20px 0;
+}
+
+.roles-box {
+  background: linear-gradient(145deg, #1f2024 0%, #141518 100%);
+  border: 1px solid rgba(212, 212, 216, 0.16);
+  border-left: 3px solid #d4d4d8;
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.roles-box h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.roles-box ul {
+  padding-left: 18px;
+  margin: 0;
+  line-height: 1.65;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.vertical-divider {
+  align-self: stretch;
+  width: 0;
+  opacity: 0;
+  background: linear-gradient(to bottom, transparent, #d4d4d8, #00d2ff, transparent);
+  transition: width 0.4s ease, opacity 0.5s ease;
+}
+
+.profile-container.skills-open .vertical-divider {
+  width: 2px;
+  opacity: 0.75;
+}
+
+.skills-panel {
+  flex: 0;
+  max-width: 0;
+  max-height: 460px;
+  opacity: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transform: translateX(30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-right: 4px;
+  transition:
+    flex 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+    max-width 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity 0.45s ease 0.1s,
+    transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s;
+}
+
+.profile-container.skills-open .skills-panel {
+  flex: 1.15;
+  max-width: 460px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.skills-panel h2 {
+  color: #00d2ff;
+  font-size: 24px;
+  margin: 0 0 8px 0;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+
+.skills-subtitle {
+  color: #b0b3b8;
+  font-size: 13px;
+  margin: 0 0 18px 0;
+  text-align: left;
+}
+
+.skills-category {
+  background: linear-gradient(145deg, #1f2024 0%, #141518 100%);
+  border: 1px solid rgba(212, 212, 216, 0.16);
+  border-left: 3px solid #d4d4d8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.skills-category h3 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #00d2ff;
+}
+
+.skills-category:last-child h3 {
+  color: #e5e7eb;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: flex-start;
+}
+
+.skill-badge {
+  background: linear-gradient(145deg, #25262b 0%, #191a1d 100%);
+  color: #f3f4f6;
+  border: 1px solid rgba(212, 212, 216, 0.22);
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.skill-badge:hover {
+  transform: translateY(-2px);
+  border-color: #00d2ff;
+  color: #ffffff;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(212, 212, 216, 0.16);
+  gap: 15px;
+}
+
+.back-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #111;
+  background: linear-gradient(135deg, #f5f5f7 0%, #c7c7cc 60%, #9ca3af 100%);
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(212, 212, 216, 0.25);
+}
+
+.skills-btn {
+  background-color: transparent;
+  color: #00d2ff;
+  border: 1.5px solid #00d2ff;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.skills-btn:hover {
+  background-color: rgba(0, 210, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 210, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 25px 20px;
+  }
+  .profile-container.skills-open .profile-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .profile-container.skills-open .vertical-divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #d4d4d8, #00d2ff, transparent);
+  }
+  .profile-container.skills-open .skills-panel {
+    max-width: 100%;
+    max-height: none;
+    transform: translateY(0);
+  }
+  .skills-panel {
+    transform: translateY(15px);
+  }
+}
     </style>
 </head>
 <body>
+    <div class="profile-container" id="profile-card">
+        <div class="profile-content">
+            <div class="member-main-info">
+                <img id="member-img" src="" alt="Member Photo">
+                <h1 id="member-name">Loading...</h1>
+                <div id="member-position" class="position">Loading...</div>
 
-    <div class="profile-container">
-        <img id="member-img" src="" alt="Member Photo">
-        <h1 id="member-name">Loading...</h1>
-        <div id="member-position" class="position">Loading...</div>
-        
-        <div class="roles-box">
-            <h3>Key Responsibilities & Roles:</h3>
-            <ul id="member-roles"></ul>
+                <div class="roles-box">
+                    <h3>Key Responsibilities &amp; Roles:</h3>
+                    <ul id="member-roles"></ul>
+                </div>
+            </div>
+
+            <div class="vertical-divider"></div>
+
+            <div class="skills-panel" id="skills-panel">
+                <h2>My Skills</h2>
+                <p class="skills-subtitle">Technical &amp; Interpersonal Strengths</p>
+
+                <div class="skills-category">
+                    <h3>Hard Skills</h3>
+                    <div class="skills-grid" id="member-hard-skills"></div>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Soft Skills</h3>
+                    <div class="skills-grid" id="member-soft-skills"></div>
+                </div>
+
+                <div class="skills-grid" id="member-skills"></div>
+            </div>
+
         </div>
-
-         <a href="index.html?skipLoader=true#members" class="back-btn">Back to Team</a>
+        <div class="card-actions">
+            <a href="index.html?skipLoader=true#members" class="back-btn">&larr; Back to Team</a>
+            <button type="button" class="skills-btn" id="toggle-skills-btn">View Skills</button>
+        </div>
     </div>
-
     <script>
 
         const teamData = {
@@ -104,7 +325,9 @@
                 image: "WhatsApp/Member 1.jpg",
                 roles: [
                    "Leadership & Management"
-                ]
+                ],
+                hardSkills: ["Full-Stack Developer", "Graphic Design", "Microsoft Skills", "Data Analysis", "Digital Marketing"],
+                softSkills: ["Leadership", "Teamwork", "Creativity", "Decision Making", "Discipline"]
             },
             "2": {
                 name: "Mai Mohamed",
@@ -113,7 +336,9 @@
                 roles: [
                     "Operations Support",
                     "Business Organaizations"
-                ]
+                ],
+                hardSkills: ["Tourism Operations", "Digital Marketing", "Microsoft Office", "Airline Reservation & Ticketing"],
+                softSkills: ["Communication Skills", "Teamwork", "Leadership", "Organization Skills", "Public Relations"]
             },
             "3": {
                 name: "Hosam Mahmoud",
@@ -121,16 +346,19 @@
                 image: "WhatsApp/Member 3.jpg",
                 roles: [
                    "Accounting & Coordinations"
-                ]
+                ],
+                hardSkills: ["Microsoft Ofiice ( Word )"],
+                softSkills: ["Flexability", "Teamwork", "Search Academic", "Inspiration"]
             },
             "4": {
-                name: "Marolla Hedra",
-                position: "Creative & Events Coordinator",
+                name: "Kareem Mahmoud",
+                position: "Administrative Support Officer ",
                 image: "WhatsApp/Member 4.jpg",
                 roles: [
-             "Event Coordinator",
-                "Design & Content Support"
-                ]
+             "LOG"
+                ],
+                hardSkills: ["Microsoft Office", "Front-end Developer"],
+                softSkills: ["Logistic Skill", "Teamwork"]
             },
             "5": {
                 name: "Abdelrahman Noman",
@@ -138,7 +366,9 @@
                 image: "WhatsApp/Member 5.jpg",
                 roles: ["Cameraman",
                     "Excutive Support"
-                ]
+                ],
+                hardSkills: ["Microsoft Office ( PowerPoint )"],
+                softSkills: ["Teamwork", "Data Searcher"]
             },
             "6": {
                 name: "Abdelrahman Osama",
@@ -147,7 +377,9 @@
                 roles: ["Files Organaizations & Review",
                     "Word & Excel Management",
                     "Technical Support (HTML / CSS)"
-                ]
+                ],
+                hardSkills: ["Microsoft Office", "Graphic Design", "Web Developer", "Digital Marketing", "IT"],
+                softSkills: ["Leadership", "Teamwork", "Communication", "Time Management", "Active Listening", "Language (English)"]
             },
             "7": {
                 name: "Tarek Abdelmenem",
@@ -156,7 +388,9 @@
                 roles: ["Technical Support",
                     "Photoshop & Basic Editing",
                     "Microsoft Office"
-                ]
+                ],
+                hardSkills: ["Microsoft Office"],
+                softSkills: ["Teamwork", "Communication", "Oraganization"]
             },
             "8": {
                 name: "Abdelrahman Atef",
@@ -165,7 +399,9 @@
                 roles: ["Graphic Design",
                     " Video Editing",
                     "Content Writing"
-                ]
+                ],
+                hardSkills: ["Graphic Design", "Video Editing", "Digital Marketing"],
+                softSkills: ["Communication", "Teamwork", "Creativity", "Active Listening"]
             },
             "9": {
                 name: "Abdallah Mahmoud",
@@ -174,7 +410,9 @@
                 roles: ["Photography",
                     "PowerPoint Presntation",
                     "Video Editing"
-                ]
+                ],
+                hardSkills: ["Microsoft Office ( PowerPoint, Word )", "Video Editing"],
+                softSkills: ["Creativity", "Teamwork", "Communication"]
             },
             "10": {
                 name: "Asmaa Haroun",
@@ -182,7 +420,9 @@
                 image: "WhatsApp/Member 10.jpg",
                 roles: ["Research & Speaking",
                     "Organizational Support"
-                ]
+                ],
+                hardSkills: ["Microsoft Office ( PowerPoint )"],
+                softSkills: ["Teamwork", "Creativity", "Flexability", "Public Speaking"]
             },
             "11": {
                 name: "Kenzy Saed",
@@ -190,7 +430,9 @@
                 image: "WhatsApp/Member 11.jpg",
                 roles: ["Data Collection & Data Preparations"
                     
-                ]
+                ],
+                hardSkills: ["Microsoft Office ( Word, Excel )"],
+                softSkills: ["Writing", "Teamwork"]
             },
             "12": {
                 name: "Nervana Nabil",
@@ -198,19 +440,32 @@
                 image: "WhatsApp/Member 12.jpg",
                 roles: ["Quality Control",
                     "Data Organaization"
-                ]
+                ],
+                hardSkills: ["Microsoft Office ( Word )", "Content Writing"],
+                softSkills: ["Data Collection", "Organization", "Problem Solving", "Creativity"]
             },
-             "13": {
+            "13": {
                 name: "Mariam Mohamed",
                 position: "Support Research Presenter",
-                image: "WhatsApp/Member 13.jpeg",
+                image: "WhatsApp/Member 13.jpg",
                 roles: ["Gathering Data Assiter",
                     "Supporting The Research Team"
-                ]
+                ],
+                hardSkills: ["Microsoft Office ( Word )"],
+                softSkills: ["Public Speaking", "Teamwork"]
+            },
+            "14": {
+                name: "Mahraiel Morqos",
+                position: "Content Creator",
+                image: "WhatsApp/Member 14.jpg",
+                roles: ["Presenter",
+                    "Marketing Representative"
+                ],
+                hardSkills: ["Digital Marketing", "Microsoft Office ( Word )"],
+                softSkills: ["Teamwork", "Communication Skills", "Self-Confidence"]
             }
         };
-        
-        try {
+     try {
             const urlParams = new URLSearchParams(window.location.search);
             let memberId = urlParams.get('id');
 
@@ -224,33 +479,61 @@
 
             if (memberId && teamData[memberId]) {
                 const member = teamData[memberId];
-                
-            
+
                 document.getElementById('member-img').src = member.image;
                 document.getElementById('member-img').alt = member.name;
                 document.getElementById('member-name').innerText = member.name;
                 document.getElementById('member-position').innerText = member.position;
-                document.getElementById("member-img").src = teamData[memberId].image;
+
                 const rolesList = document.getElementById('member-roles');
-                rolesList.innerHTML = ""; 
-                
+                rolesList.innerHTML = "";
                 member.roles.forEach(role => {
                     const li = document.createElement('li');
                     li.innerText = role;
                     rolesList.appendChild(li);
                 });
 
+                const hardSkillsGrid = document.getElementById('member-hard-skills');
+                const softSkillsGrid = document.getElementById('member-soft-skills');
+                hardSkillsGrid.innerHTML = "";
+                softSkillsGrid.innerHTML = "";
 
-                
+                if (member.hardSkills) {
+                    member.hardSkills.forEach(skill => {
+                        const badge = document.createElement('div');
+                        badge.className = 'skill-badge';
+                        badge.innerText = skill;
+                        hardSkillsGrid.appendChild(badge);
+                    });
+                }
+
+                if (member.softSkills) {
+                    member.softSkills.forEach(skill => {
+                        const badge = document.createElement('div');
+                        badge.className = 'skill-badge';
+                        badge.innerText = skill;
+                        softSkillsGrid.appendChild(badge);
+                    });
+                }
             } else {
                 document.getElementById('member-name').innerText = "Member Not Found";
                 document.getElementById('member-position').innerText = "Please return and select a valid member.";
             }
+
+            const profileCard = document.getElementById('profile-card');
+            const toggleBtn = document.getElementById('toggle-skills-btn');
+
+            toggleBtn.addEventListener('click', () => {
+                const isOpen = profileCard.classList.toggle('skills-open');
+                toggleBtn.innerText = isOpen ? 'Hide Skills' : 'View Skills';
+            });
         } catch (error) {
             console.error("JS Error:", error);
             document.getElementById('member-name').innerText = "Execution Error";
             document.getElementById('member-position').innerText = "Check your syntax in teamData.";
         }
     </script>
+
+
 </body>
 </html>
