@@ -5,61 +5,111 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>O&T | Ocean of Tourism</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="icon" type="image/png" href="Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
     <script>
         if (new URLSearchParams(window.location.search).get('skipLoader') === 'true') {
-            // هنا بنقول للمتصفح: اكتب ستايل فوراً يخفي شاشة التحميل تماماً وبأعلى أولوية
-            // ⚠️ ملاحظة: لو شاشة التحميل عندك ليها ID أو كلاس تاني غير #loading-screen (اكتبه هنا)
             document.write('<style>#loading-screen, .loading-screen, #preloader { display: none !important; opacity: 0 !important; visibility: hidden !important; }</style>');
         }
     </script>
 
+    <!-- شاشة التحميل الدايرية مع اللوجو -->
+    <div id="preloader" class="preloader-overlay">
+        <div class="preloader-box">
+            <div class="preloader-ring"></div>
+            <img src="Logo.png" alt="O&T Logo" class="preloader-logo">
+        </div>
+        <p class="preloader-text">OCEAN OF TOURISM</p>
+    </div>
+
     <header class="navbar">
-         <div class="logo">
-            <img src=Logo.png alt="Logo">
+        <div class="logo">
+            <img src="Logo.png" alt="Logo">
         </div>
         <div class="slogan">
             <p>The Art of Travel</p>
         </div>
-            <ul class="links">
+        <ul class="links">
             <li><a href="#about-us">About Us</a></li>
             <li><a href="#about-project">About Project</a></li>
             <li><a href="#members">Our Members</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-       
     </header>
+
     <div class="silver-marquee-banner">
         <div class="silver-marquee-track">
             <div class="silver-marquee-group">
+                <span>O&T</span>
+                <span class="silver-dot">✦</span>
                 <span>OCEAN OF TOURISM</span>
                 <span class="silver-dot">✦</span>
-                <span>THE ART OF TRAVEL</span>
+                <span>KAREEM ABD ELKAREEM</span>
                 <span class="silver-dot">✦</span>
-                <span>EXPLORE THE WORLD</span>
+                <span>MAI MOHAMED</span>
                 <span class="silver-dot">✦</span>
-                <span>CULTURE &amp; HERITAGE</span
-                    <span class="silver-dot">✦</span>
-                    <span>OUR TEAM</span>>
-                    <span class="silver-dot">✦</span>
+                <span>HOSAM MAHMOUD</span>
+                <span class="silver-dot">✦</span>
+                <span>KAREEM MAHMOUD</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDELRAHMAN NOMAN</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDELRAHMAN OSAMA</span>
+                <span class="silver-dot">✦</span>
+                <span>TAREK ABDELMENEM</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDELRAHMAN ATEF</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDALLAH MAHMOUD</span>
+                <span class="silver-dot">✦</span>
+                <span>ASMAA HAROUN</span>
+                <span class="silver-dot">✦</span>
+                <span>KENZY SAED</span>
+                <span class="silver-dot">✦</span>
+                <span>NERVANA NABIL</span>
+                <span class="silver-dot">✦</span>
+                <span>MARIAM MOHAMED</span>
+                <span class="silver-dot">✦</span>
+                <span>MAHRAIEL MORQOS</span>
             </div>
             <div class="silver-marquee-group" aria-hidden="true">
-                    <span>OCEAN OF TOURISM</span>
+                <span>O&T</span>
                 <span class="silver-dot">✦</span>
-                <span>THE ART OF TRAVEL</span>
+                <span>OCEAN OF TOURISM</span>
                 <span class="silver-dot">✦</span>
-                <span>EXPLORE THE WORLD</span>
+                <span>KAREEM ABD ELKAREEM</span>
                 <span class="silver-dot">✦</span>
-                <span>CULTURE &amp; HERITAGE</span
-                    <span class="silver-dot">✦</span>
-                    <span>OUR TEAM</span>
-                    <span class="silver-dot">✦</span>
+                <span>MAI MOHAMED</span>
+                <span class="silver-dot">✦</span>
+                <span>HOSAM MAHMOUD</span>
+                <span class="silver-dot">✦</span>
+                <span>KAREEM MAHMOUD</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDELRAHMAN NOMAN</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDELRAHMAN OSAMA</span>
+                <span class="silver-dot">✦</span>
+                <span>TAREK ABDELMENEM</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDELRAHMAN ATEF</span>
+                <span class="silver-dot">✦</span>
+                <span>ABDALLAH MAHMOUD</span>
+                <span class="silver-dot">✦</span>
+                <span>ASMAA HAROUN</span>
+                <span class="silver-dot">✦</span>
+                <span>KENZY SAED</span>
+                <span class="silver-dot">✦</span>
+                <span>NERVANA NABIL</span>
+                <span class="silver-dot">✦</span>
+                <span>MARIAM MOHAMED</span>
+                <span class="silver-dot">✦</span>
+                <span>MAHRAIEL MORQOS</span>
             </div>
         </div>
     </div>
@@ -69,257 +119,184 @@
             <h2>About Us</h2>
             <p>We are a passionate team dedicated to redefining the concept of cultural tourism in Egypt. Our goal is to create meaningful travel experiences that go beyond simple visits to historical sites, allowing visitors to truly live and interact with the rich heritage of Upper Egypt.</p>
         </section>
+
         <hr>
+
         <section id="about-project" class="about-project scroll-anime">
             <h2>About Project</h2>
             <p>Heritopia is a cultural and interactive tourism project located in Luxor, Upper Egypt. It offers visitors a unique experience that allows them to explore and live the traditional lifestyle of Upper Egypt through activities, crafts, and cultural performances. The project aims to preserve heritage while presenting it in a modern and engaging way.</p>
         </section>
-        <hr>
-       <section id="members" class="members scroll-anime">
-    <h2>Our Members</h2>
 
-    
-    <div class="members-container">
-        
-        <div class="members-row">
-           <a href="member-details.html?id=1" class="members-card scroll-anime style="transition-delay: 0s;">
-             <img src="WhatsApp/Member 1.jpg" alt="Kareem">
-                <h3>Kareem Abdelkarem</h3>
-                <p style="color: gold;">CEO</p>
-           </a>
-        
-          <a href="member-details.html?id=2" class="members-card scroll-anime style="transition-delay: 0s;">
-                <img src="WhatsApp/Member 2.jpg" alt="Mai">
-                <h3>Mai Mohamed</h3>
-                <p style="color: silver;">CEO Assistant</p>
-           </a>
-            </div>
-        <div class="members-row">
-                      <a href="member-details.html?id=3" class="members-card scroll-anime style="transition-delay: 0s;">
-                          <img src="WhatsApp/Member 3.jpg" alt="Hosam">
-                <h3>Hosam Mahmoud</h3>
-                <p>Operations Coordinator</p>
-                      </a>
-             <a href="member-details.html?id=4" class="members-card scroll-anime style="transition-delay: 0s;">
-                   <img src="WhatsApp/Member 4.jpg" alt="Marolla">
-                <h3>Kareem Mahmoud</h3>
-                <p>Administrative Support Officer</p>
-                </a>
-                       <a href="member-details.html?id=5" class="members-card scroll-anime style="transition-delay: 0s;">
-                          <img src="WhatsApp/Member 5.jpg" alt="Noman">
-                <h3>Abdelrahman Noman</h3>
-                <p>General Support Member</p>
-                       </a>
-                    <a href="member-details.html?id=6" class="members-card scroll-anime style="transition-delay: 0s;">
-                         <img src="WhatsApp/Member 6.jpg" alt="Osama">
-                <h3>Abdelrahman Osama</h3>
-                <p>Administrative Coordinator</p>
+        <hr>
+
+        <section id="members" class="members scroll-anime">
+            <h2>Our Members</h2>
+
+            <div class="members-container">
+                <div class="members-row">
+                    <a href="member-details.html?id=1" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 1.jpg" alt="Kareem">
+                        <h3>Kareem Abdelkarem</h3>
+                        <p style="color: gold;">CEO</p>
                     </a>
-                <a href="member-details.html?id=7" class="members-card scroll-anime style="transition-delay: 0s;">
-                       <img src="WhatsApp/Member 7.jpg" alt="Tarek">
-                <h3>Tarek Abdelmenem</h3>
-                <p>Technical Research Assistant</p>
-                </a>
-        </div>
-        <div class="members-row">
-            <a href="member-details.html?id=8" class="members-card scroll-anime style="transition-delay: 0s;">
-                <img src="WhatsApp/Member 8.jpg" alt="Atef">
-                <h3>Abdelrahman Atef</h3>
-                <p>Media Lead</p>
-               </a>
-            <a href="member-details.html?id=9" class="members-card scroll-anime style="transition-delay: 0s;">
+
+                    <a href="member-details.html?id=2" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 2.jpg" alt="Mai">
+                        <h3>Mai Mohamed</h3>
+                        <p style="color: silver;">CEO Assistant</p>
+                    </a>
+                </div>
+
+                <div class="members-row">
+                    <a href="member-details.html?id=3" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 3.jpg" alt="Hosam">
+                        <h3>Hosam Mahmoud</h3>
+                        <p>Operations Coordinator</p>
+                    </a>
+                    <a href="member-details.html?id=4" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 4.jpg" alt="Marolla">
+                        <h3>Kareem Mahmoud</h3>
+                        <p>Administrative Support Officer</p>
+                    </a>
+                    <a href="member-details.html?id=5" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 5.jpg" alt="Noman">
+                        <h3>Abdelrahman Noman</h3>
+                        <p>General Support Member</p>
+                    </a>
+                    <a href="member-details.html?id=6" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 6.jpg" alt="Osama">
+                        <h3>Abdelrahman Osama</h3>
+                        <p>Administrative Coordinator</p>
+                    </a>
+                    <a href="member-details.html?id=7" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 7.jpg" alt="Tarek">
+                        <h3>Tarek Abdelmenem</h3>
+                        <p>Technical Research Assistant</p>
+                    </a>
+                </div>
+
+                <div class="members-row">
+                    <a href="member-details.html?id=8" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 8.jpg" alt="Atef">
+                        <h3>Abdelrahman Atef</h3>
+                        <p>Media Lead</p>
+                    </a>
+                    <a href="member-details.html?id=9" class="members-card scroll-anime" style="transition-delay: 0s;">
                         <img src="WhatsApp/Member 9.jpg" alt="Abdallah">
-                <h3>Abdallah Mahmoud</h3>
-                <p>Visual Content Specialist</p>
-            </a>
-            <a href="member-details.html?id=10" class="members-card scroll-anime style="transition-delay: 0s;">
-                      <img src="WhatsApp/Member 10.jpg" alt="Asmaa">
-                <h3>Asmaa Haroun</h3>
-                <p>Research & Presentation Support</p>
-            </a>
-             <a href="member-details.html?id=11" class="members-card scroll-anime style="transition-delay: 0s;">
-                  <img src="WhatsApp/Member 11.jpg" alt="Kenzy">
-                <h3>Kenzy Saed</h3>
-                <p>Research Specialist</p>
-             </a>
-            <a href="member-details.html?id=12" class="members-card scroll-anime style="transition-delay: 0s;">
-                <img src="WhatsApp/Member 12.jpg" alt="Nervana">
-                <h3>Nervana Nabil</h3>
-                <p>Quality & Research Coordinator</p>
-            </a>
-               <a href="member-details.html?id=13" class="members-card scroll-anime style="transition-delay: 0s;">
-                <img src="WhatsApp/Member 13.jpg" alt="Mariam" style="width: 100px; height: 140px; object-fit: cover;">
-                <h3>Mariam Mohamed</h3>
-                <p>Support Research Presenter</p>
-               </a>
-                 <a href="member-details.html?id=14" class="members-card scroll-anime style="transition-delay: 0s;">
-                <img src="WhatsApp/Member 14.jpg" alt="Mariam" style="width: 100px; height: 140px; object-fit: cover;">
-                <h3>Mahraiel Morqos</h3>
-                <p>Marketing & Media Specialist</p>
-               </a>
-        </div>
+                        <h3>Abdallah Mahmoud</h3>
+                        <p>Visual Content Specialist</p>
+                    </a>
+                    <a href="member-details.html?id=10" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 10.jpg" alt="Asmaa">
+                        <h3>Asmaa Haroun</h3>
+                        <p>Research & Presentation Support</p>
+                    </a>
+                    <a href="member-details.html?id=11" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 11.jpg" alt="Kenzy">
+                        <h3>Kenzy Saed</h3>
+                        <p>Research Specialist</p>
+                    </a>
+                    <a href="member-details.html?id=12" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 12.jpg" alt="Nervana">
+                        <h3>Nervana Nabil</h3>
+                        <p>Quality & Research Coordinator</p>
+                    </a>
+                    <a href="member-details.html?id=13" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 13.jpg" alt="Mariam" style="width: 100px; height: 140px; object-fit: cover;">
+                        <h3>Mariam Mohamed</h3>
+                        <p>Support Research Presenter</p>
+                    </a>
+                    <a href="member-details.html?id=14" class="members-card scroll-anime" style="transition-delay: 0s;">
+                        <img src="WhatsApp/Member 14.jpg" alt="Mahraiel" style="width: 100px; height: 140px; object-fit: cover;">
+                        <h3>Mahraiel Morqos</h3>
+                        <p>Marketing & Media Specialist</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+     <section id="contact" class="contact scroll-anime">
+    <h2>Contact Us</h2>
+    <p>Follow our news and contact us through our official social media pages:</p>
+    <div class="social-buttons-container">
+        <a href="https://www.facebook.com/share/18vnSiyBaE" target="_blank" rel="noopener noreferrer" class="social-btn facebook-btn" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/oceanoftourism?igsh=MXZmZXA3ZDI0Z2Zrcw==" target="_blank" rel="noopener noreferrer" class="social-btn instagram-btn" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://vm.tiktok.com/ZS9jyLBB3Temv-62pYU/" target="_blank" rel="noopener noreferrer" class="social-btn tiktok-btn" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+        </a>
     </div>
 </section>
+    </main>
 
+    <footer>
+        <div class="footer-content">
+            <p>2026 O&T | Ocean of Tourism</p>
+            <p class="credits">Designed by Abdelrahman Osama</p>
+        </div>
+    </footer>
 
-        <section id="contact" class="contact scroll-anime" id="contact ">
-            <h2>Contact Us</h2>
-            <p>Follow our news and contact us through our official social media pages:</p>
-            <div class="social-buttons-container">
-                            <a href="https://www.facebook.com/share/18vnSiyBaE" target="_blank" class="social-btn facebook-btn">Visit our Facebook Page</a>
-             <a href="https://www.instagram.com/oceanoftourism?igsh=MXZmZXA3ZDI0Z2Zrcw==" target="_blank" class="social-btn instagram-btn">Visit our Instagram Page</a>
-             <a href="https://vm.tiktok.com/ZS9jyLBB3Temv-62pYU/" target="_blank" class="social-btn tiktok-btn">Visit our TikTok Page</a>
-        </section>
-            </div>
-        <script>
-            const links = document.querySelectorAll('.links a');
-            links.forEach(link => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetSection = document.querySelector(targetId);
+    <script>
+        const links = document.querySelectorAll('.links a');
+        links.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
 
-                    if (targetSection) {
-                        targetSection.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        if (history.scrollRestoration) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
                     }
                 });
+            }, {
+                threshold: 0.15
             });
-        </script>
-    </main>
-    <div id="preloader">
-        <div class="loader-content">
-            <div id="precentage">0%</div>
-            <div class="progress-bar">
-                <div class="progress-fill"></div>
-            </div>
-        </div>
-    </div>
-    <style>
-        #preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #121212;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 99999;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
 
-        .loader-content {
-            text-align: center;
-        }
-        #precentage {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #00d2ff;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-        }
-        .progress-bar {
-            width: 250px;
-            height: 4px;
-            background-color: #222;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-        }
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #00d2ff, #00d2ff);
-            box-shadow: 0 0 12px #00d2ff;
-            transition: width 0.05s linear;
-        }
-        .preload-finish {
-            opacity: 0 !important;
-            visibility: hidden !important;
-            pointer-events: none !important;
-        }
-    </style>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            let count = 0;
-            const precentageElement = document.getElementById('precentage');
-            const progressFill = document.querySelector('.progress-fill');
-            const preloader = document.getElementById('preloader')
-
-            const loaderInterval = setInterval(() => {
-                if (count < 100) {
-                    count++;
-                    precentageElement.innerText = count + '%'
-                    progressFill.style.width = count + '%'
-                } else {
-                    clearInterval(loaderInterval);
-
-                    setTimeout(() => {
-                        preloader.classList.add('preload-finish');
-                    }, 400)
-                }
-            }, 15)
-        })
-    </script>
-
-
-
-<footer>
-    <p> 2026 O&T | Ocean of Tourism</p> 
-     <p class="credits">Designed by Abdelrahman Osama</p>
-</footer>
-
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                }
-            });
-        }, {
-            threshold: 0.15
+            const hiddenElements = document.querySelectorAll('.scroll-anime');
+            hiddenElements.forEach((el) => observer.observe(el));
         });
 
-        const hiddenElements = document.querySelectorAll('.scroll-anime');
-        hiddenElements.forEach((el) => observer.observe(el));
-    });
-</script>
-
-<script>
-const urlParams = new URLSearchParams(window.location.search);
-if (urlParams.get('skipLoader') === 'true') {
-    const loader = document.getElementById('loading-screen');
-    if (loader) {
-        loader.style.display = 'none'
-    }
-}
-if (history.scrollRestoration) {
-    history.scrollRestoration = 'manual';
-}
-window.scrollTo(0, 0);
-
-document.addEventListener("DOMContentLoaded", () => {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('show')
+        (function () {
+            function hidePreloader() {
+                const preloader = document.getElementById("preloader");
+                if (!preloader || preloader.dataset.hidden === "true") return;
+                preloader.dataset.hidden = "true";
+                preloader.classList.add("hide");
+                setTimeout(() => {
+                    preloader.style.display = "none";
+                }, 600);
             }
-        });
-    }, {
-        threshold: 0.15
-    });
-    const hiddenElements = document.querySelectorAll('scroll-anime')
-    hiddenElements.forEach((el) => observer.observe(el))
-})
-</script>
-</body>
-</html>
+
+            if (document.readyState === "complete") {
+                setTimeout(hidePreloader, 2500);
+            } else {
+                window.addEventListener("load", () => {
+                    setTimeout(hidePreloader, 2500);
+                });
+            }
+
+            setTimeout(hidePreloader, 6500);
+        })();
+    </script>
 </body>
 </html>
